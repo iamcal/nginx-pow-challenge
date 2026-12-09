@@ -2,6 +2,13 @@
 
 Force visitors' browsers to perform a proof-of-work challenge when they trip a rate limit.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/challenge-dark.png">
+  <img src="docs/challenge-light.png" width="760" alt="The challenge page: &quot;Checking your browser…&quot; with a progress bar and &quot;The site is busy right now, so we're making sure you're a person. This takes a second or two, and you'll continue automatically.&quot;">
+</picture>
+</p>
+
 It's built to combat traffic floods that per-IP limits can't stop: thousands of addresses (residential
 proxies, botnets, cloud ranges) making one or two requests each. Put those requests in a shared
 bucket, and when it overflows, real browsers solve the check once and get through. The flood has
