@@ -1,16 +1,16 @@
 # nginx-pow-challenge
 
-A proof-of-work browser check for nginx that only appears **when a rate limit trips**.
+Force visitors' browsers to perform a proof-of-work challenge when they trip a rate limit.
+
+It's built to combat traffic floods that per-IP limits can't stop: thousands of addresses (residential
+proxies, botnets, cloud ranges) making one or two requests each. Put those requests in a shared
+bucket, and when it overflows, real browsers solve the check once and get through. The flood has
+to do the work for every request.
 
 Normally nobody sees anything. When one of your `limit_req` zones refuses a page load, the
 visitor gets a small "Checking your browser…" page instead of a bare `429`. Their browser spends
 about a second finding a SHA-256 proof of work, gets a signed pass cookie, and carries on to the
 page they asked for. Requests with a valid pass can then skip whichever limits you choose.
-
-It's aimed at the floods that per-IP limits can't stop: thousands of addresses (residential
-proxies, botnets, cloud ranges) making one or two requests each. Put those requests in a shared
-bucket, and when it overflows, real browsers solve the check once and get through. The flood has
-to do the work for every request.
 
 - **One file** of [njs](https://nginx.org/en/docs/njs/) (nginx's built-in JavaScript), about 200
   lines. No extra daemon, no database, no compiling: Debian and Ubuntu package the module as
@@ -23,6 +23,7 @@ to do the work for every request.
 
 Inspired by [Anubis](https://github.com/TecharoHQ/anubis), which challenges every new visitor;
 this does the same kind of check, but only for traffic over your limits, and inside nginx.
+
 
 ## What a visitor sees
 
